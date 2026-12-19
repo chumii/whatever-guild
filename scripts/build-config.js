@@ -25,9 +25,11 @@ const url      = process.env.SUPABASE_URL;
 const key      = process.env.SUPABASE_ANON_KEY;
 const offiPw   = process.env.OFFI_PASSWORD;
 const royalePw = process.env.ROYALE_PASSWORD;
+const seasonAdminPw = process.env.SEASON_ADMIN_PASSWORD;
 if (!url || !key) throw new Error("Missing SUPABASE_URL or SUPABASE_ANON_KEY env vars");
 if (!offiPw)      throw new Error("Missing OFFI_PASSWORD env var");
 if (!royalePw)    throw new Error("Missing ROYALE_PASSWORD env var");
+if (!seasonAdminPw) throw new Error("Missing SEASON_ADMIN_PASSWORD env var");
 
 fs.mkdirSync("public/boosting/src/js", { recursive: true });
 fs.writeFileSync(
@@ -43,5 +45,10 @@ fs.mkdirSync("public/royale/src/js", { recursive: true });
 fs.writeFileSync(
   "public/royale/src/js/config.js",
   `export const SUPABASE_URL = ${JSON.stringify(url)};\nexport const SUPABASE_ANON_KEY = ${JSON.stringify(key)};\nexport const PASSWORD = ${JSON.stringify(royalePw)};\n`
+);
+fs.mkdirSync("public/season-planung/src/js", { recursive: true });
+fs.writeFileSync(
+  "public/season-planung/src/js/config.js",
+  `export const SUPABASE_URL = ${JSON.stringify(url)};\nexport const SUPABASE_ANON_KEY = ${JSON.stringify(key)};\nexport const ADMIN_PASSWORD = ${JSON.stringify(seasonAdminPw)};\n`
 );
 console.log("config files written");

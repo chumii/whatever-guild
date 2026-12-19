@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Whatever — Season Planung</title>
+    <link rel="stylesheet" href="../offi-stuff/src/css/style.css" />
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body class="sp">
+    <nav class="topnav">
+      <a class="topnav-brand" href="/">Whatever</a>
+      <div class="topnav-links">
+        <a class="topnav-link" href="/boosting/">Boosting</a>
+        <a class="topnav-link" href="/royale/">Whatever Royale</a>
+        <a class="topnav-link" href="/offi-stuff/">Offizeug</a>
+        <a class="topnav-link active" href="/season-planung/">Season Planung</a>
+      </div>
+    </nav>
+
+    <main id="content" class="sp-main">
+      <div class="card">
+        <div class="card-header">
+          <h2>Kader</h2>
+          <div class="sp-toolbar">
+            <span class="sp-mode muted small" id="mode-label"></span>
+            <button class="btn admin-only" id="add-header-btn">+ Überschrift</button>
+            <button class="btn btn-primary admin-only" id="add-player-btn">+ Spieler</button>
+            <button class="btn" id="admin-btn"></button>
+          </div>
+        </div>
+        <div class="sp-table-wrap">
+          <table class="data-table sp-table" id="plan-table">
+            <thead>
+              <tr class="sp-group-row">
+                <th class="admin-only"></th>
+                <th></th>
+                <th colspan="2">Aktuell</th>
+                <th colspan="2">Season 3</th>
+                <th colspan="2">Alternative</th>
+                <th></th>
+                <th></th>
+                <th class="admin-only"></th>
+                <th class="admin-only"></th>
+              </tr>
+              <tr>
+                <th class="admin-only"></th>
+                <th>Name</th>
+                <th>Klasse</th><th>Spec</th>
+                <th>Klasse</th><th>Spec</th>
+                <th>Klasse</th><th>Spec</th>
+                <th>Notiz</th>
+                <th class="center">Fix</th>
+                <th class="admin-only center" title="Hilft nur aus, zählt nicht in der Auswertung">Aushilfe</th>
+                <th class="admin-only"></th>
+              </tr>
+            </thead>
+            <tbody id="plan-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sp-hint muted small">Ausgewertet wird die Spalte <b>Season 3</b>. Aushilfen zählen nicht mit.</div>
+      <div class="sp-stats" id="stats"></div>
+    </main>
+
+    <dialog class="dialog" id="admin-dialog">
+      <form method="dialog" id="admin-form">
+        <h2>Bearbeiten</h2>
+        <label>Passwort
+          <input type="password" name="password" autocomplete="current-password" />
+        </label>
+        <div class="gate-error" id="admin-error"></div>
+        <div class="dialog-actions">
+          <button class="btn" type="button" id="admin-cancel">Abbrechen</button>
+          <button class="btn btn-primary" type="submit">OK</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

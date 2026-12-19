@@ -23,6 +23,7 @@ const nextConfig = {
       // /offi-stuff/ now redirects to /kalender/ — member page lives at /offi-stuff/member/
       { source: "/offi-stuff/member/",    destination: "/offi-stuff/member/index.html" },
       { source: "/offi-stuff/kalender/",  destination: "/offi-stuff/kalender/index.html" },
+      { source: "/season-planung/",       destination: "/season-planung/index.html" },
     ];
   },
 };
