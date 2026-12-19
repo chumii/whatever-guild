@@ -172,7 +172,7 @@ function headerRowHtml(row) {
   </tr>`;
 }
 
-// Sorting is view-only. While sorted, headers are hidden and drag is off.
+// Sorting is view-only and happens within each header section. Drag is off while sorted.
 function sortKey(row, key) {
   if (key === "name") return row.name?.toLowerCase() || null;
   if (key === "fix") return row.fix ? 0 : 1;
@@ -183,17 +183,22 @@ function sortKey(row, key) {
 function visibleRows() {
   if (!state.sort) return state.rows;
   const { key, dir } = state.sort;
-  return state.rows
-    .filter((r) => r.kind === "player")
-    .slice()
-    .sort((a, b) => {
-      const ka = sortKey(a, key), kb = sortKey(b, key);
-      if (ka == null && kb == null) return 0;
-      if (ka == null) return 1;   // empty always last
-      if (kb == null) return -1;
-      const c = typeof ka === "number" ? ka - kb : ka.localeCompare(kb, "de");
-      return dir === "asc" ? c : -c;
-    });
+  const compare = (a, b) => {
+    const ka = sortKey(a, key), kb = sortKey(b, key);
+    if (ka == null && kb == null) return 0;
+    if (ka == null) return 1;   // empty always last
+    if (kb == null) return -1;
+    const c = typeof ka === "number" ? ka - kb : ka.localeCompare(kb, "de");
+    return dir === "asc" ? c : -c;
+  };
+  const out = [];
+  let section = [];
+  const flush = () => { out.push(...section.sort(compare)); section = []; };
+  for (const r of state.rows) {
+    if (r.kind === "header") { flush(); out.push(r); } else section.push(r);
+  }
+  flush();
+  return out;
 }
 
 function renderSortHeaders() {
