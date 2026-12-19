@@ -36,6 +36,7 @@ export default function WclLayout({ children }) {
           <a className={styles.navLink} href="/boosting/">Boosting</a>
           <a className={styles.navLink} href="/royale/">Whatever Royale</a>
           <a className={`${styles.navLink} ${styles.navLinkActive}`} href="/offi-stuff/">Offizeug</a>
+          <a className={styles.navLink} href="/season-planung/">Season Planung</a>
         </div>
       </nav>
 

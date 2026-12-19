@@ -18,50 +18,60 @@
     </nav>
 
     <main id="content" class="sp-main">
-      <div class="card">
-        <div class="card-header">
-          <h2>Kader</h2>
-          <div class="sp-toolbar">
-            <span class="sp-mode muted small" id="mode-label"></span>
-            <button class="btn admin-only" id="add-header-btn">+ Überschrift</button>
-            <button class="btn btn-primary admin-only" id="add-player-btn">+ Spieler</button>
-            <button class="btn" id="admin-btn"></button>
+      <div class="sp-layout">
+        <div class="card sp-roster">
+          <div class="card-header">
+            <h2>Kader</h2>
+            <div class="sp-toolbar">
+              <span class="sp-mode muted small" id="mode-label"></span>
+              <input class="sp-editor" id="editor-name" type="text" placeholder="Dein Name (optional)" title="Wird im Verlauf bei deinen Änderungen angezeigt. Nur in diesem Browser gespeichert." />
+              <button class="btn" id="history-btn">Verlauf</button>
+              <button class="btn admin-only" id="add-header-btn">+ Überschrift</button>
+              <button class="btn btn-primary admin-only" id="add-player-btn">+ Spieler</button>
+              <button class="btn" id="admin-btn"></button>
+            </div>
+          </div>
+          <div class="sp-table-wrap">
+            <table class="data-table sp-table" id="plan-table">
+              <thead>
+                <tr>
+                  <th class="admin-only"></th>
+                  <th class="sp-sortable" data-sort="name">Name</th>
+                  <th class="sp-sortable" data-sort="current">Aktuell</th>
+                  <th class="sp-sortable" data-sort="next">Season 3</th>
+                  <th class="sp-sortable" data-sort="alt">Alternative</th>
+                  <th>Notiz</th>
+                  <th class="sp-sortable center" data-sort="fix" title="Ändert sich nichts mehr">Fix</th>
+                  <th class="admin-only center" title="Hilft nur aus, zählt nicht in der Auswertung">Aushilfe</th>
+                  <th class="admin-only"></th>
+                </tr>
+              </thead>
+              <tbody id="plan-body"></tbody>
+            </table>
           </div>
         </div>
-        <div class="sp-table-wrap">
-          <table class="data-table sp-table" id="plan-table">
-            <thead>
-              <tr class="sp-group-row">
-                <th class="admin-only"></th>
-                <th></th>
-                <th colspan="2">Aktuell</th>
-                <th colspan="2">Season 3</th>
-                <th colspan="2">Alternative</th>
-                <th></th>
-                <th></th>
-                <th class="admin-only"></th>
-                <th class="admin-only"></th>
-              </tr>
-              <tr>
-                <th class="admin-only"></th>
-                <th>Name</th>
-                <th>Klasse</th><th>Spec</th>
-                <th>Klasse</th><th>Spec</th>
-                <th>Klasse</th><th>Spec</th>
-                <th>Notiz</th>
-                <th class="center">Fix</th>
-                <th class="admin-only center" title="Hilft nur aus, zählt nicht in der Auswertung">Aushilfe</th>
-                <th class="admin-only"></th>
-              </tr>
-            </thead>
-            <tbody id="plan-body"></tbody>
-          </table>
-        </div>
-      </div>
 
-      <div class="sp-hint muted small">Ausgewertet wird die Spalte <b>Season 3</b>. Aushilfen zählen nicht mit.</div>
-      <div class="sp-stats" id="stats"></div>
+        <aside class="sp-side">
+          <div class="sp-side-head">
+            <div class="sp-switch" id="stats-switch">
+              <button data-slot="next" class="active">Season 3</button>
+              <button data-slot="current">Aktuell</button>
+            </div>
+            <span class="muted small" id="stats-hint"></span>
+          </div>
+          <div id="stats"></div>
+        </aside>
+      </div>
     </main>
+
+    <dialog class="dialog sp-history" id="history-dialog">
+      <div class="sp-history-head">
+        <h2>Verlauf</h2>
+        <label class="muted small"><input type="checkbox" id="history-minor" /> Kleine Notiz-Korrekturen zeigen</label>
+        <button class="btn" type="button" id="history-close">Schließen</button>
+      </div>
+      <div class="sp-history-list" id="history-list"></div>
+    </dialog>
 
     <dialog class="dialog" id="admin-dialog">
       <form method="dialog" id="admin-form">
