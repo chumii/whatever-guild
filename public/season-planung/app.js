@@ -352,7 +352,7 @@ const names = (list) => escapeHtml(list.map((p) => p.name).join(", "));
 function delta(n, base) {
   if (base == null || n === base) return "";
   const d = n - base;
-  return `<span class="sp-delta ${d > 0 ? "up" : "down"}" title="gegenüber Aktuell">${d > 0 ? "+" : ""}${d}</span>`;
+  return `<span class="sp-delta ${d > 0 ? "up" : "down"}" title="gegenüber Aktuell">${d > 0 ? "+" : "−"}${Math.abs(d)}</span>`;
 }
 
 const panel = (title, inner, extra = "") => `<div class="sp-panel"><h3><span>${title}</span>${extra}</h3>${inner}</div>`;
@@ -364,11 +364,22 @@ function bars(items, max) {
     <span class="val">${it.n}${it.delta || ""}</span>`).join("")}</div>`;
 }
 
+// Which classes/specs can bring an ability, e.g. "Hunter (Beast Mastery, Survival)".
+const providerText = (def) =>
+  def.providers.map(([c, specs]) => (specs ? `${c} (${specs.join(", ")})` : c)).join(", ");
+
 function chips(defs, stats, base) {
   return `<div class="sp-chips">${defs.map((def) => {
     const who = stats.ability(def);
-    const tip = `${def.label}${def.note ? ` (${def.note})` : ""}: ${who.map((p) => p.name).join(", ") || "niemand"}`;
-    return `<span class="sp-chip ${who.length ? "ok" : "miss"}" title="${escapeHtml(tip)}">${escapeHtml(def.label)} <b>${who.length}</b>${base ? delta(who.length, base.ability(def).length) : ""}</span>`;
+    const classes = [...new Set(def.providers.map(([c]) => c))];
+    // Single-class abilities take that class color; shared ones stay neutral and show who via dots.
+    const color = classes.length === 1 ? CLASSES[classes[0]].color : "var(--text)";
+    const dots = who.map((p) => `<i style="background:${CLASSES[p.cls].color}"></i>`).join("");
+    const tip = `${def.label}${def.note ? ` (${def.note})` : ""}\n`
+      + (who.length ? `Dabei: ${who.map((p) => slotLabel(p.cls, p.spec) ? `${p.name} (${slotLabel(p.cls, p.spec)})` : p.name).join(", ")}` : "Fehlt!")
+      + `\nMöglich: ${providerText(def)}`;
+    return `<span class="sp-chip ${who.length ? "ok" : "miss"}" title="${escapeHtml(tip)}">
+      ${dots ? `<span class="dots">${dots}</span>` : ""}<span class="lbl" style="color:${color}">${escapeHtml(def.label)}</span><b>${who.length}</b>${base ? delta(who.length, base.ability(def).length) : ""}</span>`;
   }).join("")}</div>`;
 }
 
